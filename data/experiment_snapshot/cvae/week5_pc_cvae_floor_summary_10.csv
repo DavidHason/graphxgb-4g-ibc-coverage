@@ -1,0 +1,10 @@
+Floor,Real,Synthetic,Final,Status,Data_Level
+1,2,198,200,OK,10%
+2,1,199,200,OK,10%
+3,0,0,0,No real training condition,10%
+4,0,0,0,No real training condition,10%
+5,2,198,200,OK,10%
+6,0,0,0,No real training condition,10%
+7,1,199,200,OK,10%
+8,2,198,200,OK,10%
+9,0,0,0,No real training condition,10%

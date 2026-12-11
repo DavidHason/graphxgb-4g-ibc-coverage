@@ -1,0 +1,5 @@
+Data_Level,Best_cVAE,Best_RMSE_Improvement_Pct,Both_cVAE_Improve_RMSE,Any_cVAE_Improves_RMSE
+100%,Variant A - Raw RF cVAE,2.4271240550640023,False,True
+50%,Variant B - 10-PC cVAE,1.0954650027603348,False,True
+25%,Variant A - Raw RF cVAE,2.502925691504815,True,True
+10%,Variant A - Raw RF cVAE,-0.7328652422474843,False,False

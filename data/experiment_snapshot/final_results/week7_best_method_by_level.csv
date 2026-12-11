@@ -1,0 +1,5 @@
+Data_Level,Best_Method_by_RMSE,RMSE,Evidence_Type
+100%,Variant A - Raw RF cVAE,2.943237468544383,Week 6 mean of 3 seeds
+50%,Variant B - 10-PC cVAE,2.9705739450943156,Week 6 mean of 3 seeds
+25%,Variant A - Raw RF cVAE,3.2090684989253724,Week 6 mean of 3 seeds
+10%,Baseline,3.309650370263403,Week 6 mean of 3 seeds

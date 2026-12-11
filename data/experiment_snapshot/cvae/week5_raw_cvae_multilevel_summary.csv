@@ -1,0 +1,5 @@
+Data_Level,Real_Train_N,Synthetic_N,Best_Val_Loss,Best_Epoch,NaN,Inf,Exact_Duplicates,Duplicate_Percentage
+100%,268,1687,0.3880564560150278,213,False,False,0,0.0
+50%,134,1744,0.4145234042200549,250,False,False,0,0.0
+25%,67,1773,0.49750976726926605,202,False,False,0,0.0
+10%,27,992,2.7357096302098243,13,False,False,0,0.0
