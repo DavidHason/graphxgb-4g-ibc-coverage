@@ -93,7 +93,7 @@ def main():
         else:
             pal = [0.62 * np.ones(3) + 0.38 * np.array(matplotlib.colors.to_rgb(c)) for c in CLS_COL]
             hs = [Patch(color=c) for c in CLS_COL] + [Patch(color=c) for c in pal]
-            fig.legend(hs, ["Poor (CQI 0-6)", "Medium (7-9)", "Good (10-15)", "Poor, ambiguous", "Medium, ambiguous",
+            fig.legend(hs, ["Poor (CQI 0-5)", "Medium (6-9)", "Good (10-15)", "Poor, ambiguous", "Medium, ambiguous",
                            "Good, ambiguous"], fontsize=6, loc="lower center", bbox_to_anchor=(0.5, 0.0),
                       frameon=False, ncol=6, columnspacing=0.8, handlelength=1.2)
     fig.subplots_adjust(left=0.0, right=0.98, top=0.97, bottom=0.07, wspace=0.05)

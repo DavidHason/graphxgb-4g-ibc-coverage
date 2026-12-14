@@ -39,7 +39,8 @@ def main():
     # (b)
     cqi = ctx["y"][i, 4].astype(int)
     cnt = np.bincount(cqi, minlength=16)
-    bands = [(-0.5, 6.5, "Poor\nQPSK"), (6.5, 9.5, "Medium\n16QAM"), (9.5, 15.5, "Good\n64QAM")]
+    _e = P.SCHEMES["3class"]["edges"]
+    bands = [(-0.5, _e[0] + 0.5, "Poor"), (_e[0] + 0.5, _e[1] + 0.5, "Medium"), (_e[1] + 0.5, 15.5, "Good")]
     for k, (a, b, lab) in enumerate(bands):
         ax[1].axvspan(a, b, color=["#f3f3f3", "#e9e9e9", "#f3f3f3"][k], zorder=0, lw=0)
         n = int(cnt[int(a + 0.5):int(b + 0.5)].sum())
