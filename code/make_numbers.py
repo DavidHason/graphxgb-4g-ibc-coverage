@@ -20,6 +20,14 @@ def pct(x):
     return f"{100 * x:.0f}\\%"
 
 
+# CQI class boundaries and label reliability of neighbouring walk-test rows
+_e = P.SCHEMES["3class"]["edges"]
+M["binsPoor"] = f"0--{_e[0]}"; M["binsMed"] = f"{_e[0] + 1}--{_e[1]}"; M["binsGood"] = f"{_e[1] + 1}--15"
+_rel = pd.read_csv(R / "ceiling/pair_reliability.csv").set_index("target")
+M["relAgree"] = pct(_rel.loc["3class", "agree"]); M["relKappa"] = f2(_rel.loc["3class", "kappa"]); M["relBa"] = f2(_rel.loc["3class", "bal_acc_pair"])
+M["relPoorAgree"] = pct(_rel.loc["binary_poor", "agree"]); M["relPoorKappa"] = f2(_rel.loc["binary_poor", "kappa"]); M["relPoorBa"] = f2(_rel.loc["binary_poor", "bal_acc_pair"])
+M["relExact"] = pct(_rel.loc["CQI exact", "agree"]); M["relWithin"] = pct(_rel.loc["CQI exact", "within1"])
+
 # ceilings
 v = pd.read_csv(R / "ceiling/variogram_fit.csv").set_index("indicator")
 for i in IND:
@@ -135,7 +143,10 @@ rk = pd.read_csv(R / "e1/poorrank_clf_bal_ens_FL.csv").groupby("top").mean()
 M["poorAuc"] = f2(rk.loc[-1, "prec"])
 for top, k in [(0.05, "Five"), (0.1, "Ten"), (0.2, "Twenty"), (0.3, "Thirty")]:
     M[f"rkPrec{k}"] = f2(rk.loc[top, "prec"]); M[f"rkRec{k}"] = f2(rk.loc[top, "rec"]); M[f"rkLift{k}"] = f"{rk.loc[top, 'lift']:.1f}"
-M["poorBase"] = f2(59 / 384)
+_g = pd.read_csv(R / "e1/pred.csv"); _g = _g[(_g.model == "clf_bal_ens") & (_g.rep == 0)]
+M["poorBase"] = f2((_g.true_class == 0).mean())
+for _k, _n in zip(["nPoor", "nMed", "nGood"], np.bincount(_g.true_class, minlength=3)):
+    M[_k] = str(_n)
 
 # walk-test-only nodes (P1)
 prov = pd.read_csv(P.PROV)
@@ -201,3 +212,17 @@ if dp.exists():
         for k, v_ in sorted(M2.items()):
             fh.write(f"\\newcommand{{\\{k}}}{{{v_}}}\n")
     print(M2)
+
+# sensitivity: CQI classes with Poor 0-5 (full P1 re-run in results/sensitivity_poor05)
+sp = R / "sensitivity_poor05"
+if sp.exists():
+    d5 = pd.read_csv(sp / "pred.csv"); s5, _ = summary(d5)
+    g5 = d5[(d5.model == "clf_bal_ens") & (d5.rep == 0)]
+    t5 = pd.read_csv(sp / "tests.csv"); r5 = t5[(t5.b == "reg_map/F0") & (t5.metric == "ba")].iloc[0]
+    M3 = {"sensNPoor": str(int((g5.true_class == 0).sum())), "sensBaProp": f2(s5.loc[("clf_bal_ens", "FL")].bal_acc),
+          "sensBaPub": f2(s5.loc[("reg_map", "F0")].bal_acc), "sensPoorProp": f2(s5.loc[("clf_bal_ens", "FL")].rec_poor),
+          "sensPHolm": f2(r5.p_holm), "sensRelPoorKappa": f2(_rel.loc["binary_poor05", "kappa"])}
+    with open(OUT / "numbers.tex", "a") as fh:
+        for k, v_ in sorted(M3.items()):
+            fh.write(f"\\newcommand{{\\{k}}}{{{v_}}}\n")
+    print(M3)

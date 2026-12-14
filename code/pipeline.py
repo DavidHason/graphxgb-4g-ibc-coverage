@@ -34,12 +34,15 @@ RES = Path(os.environ.get("GXB_RES", ROOT / "results"))
 FIGS = Path(os.environ.get("GXB_FIGS", ROOT / "figures"))
 RF = ["RSSI", "RSRP", "RSRQ", "SNR", "CQI"]
 
-# 3GPP TS 36.213 Table 7.2.3-1 (4-bit CQI table 1): 1-6 QPSK, 7-9 16QAM, 10-15 64QAM; CQI 0 = out of range.
+# 4-bit CQI index: 1-6 QPSK, 7-9 16QAM, 10-15 64QAM, 0 = out of range. Quality classes (authors' choice):
+# Poor 0-6, Medium 7-9, Good 10-15 (results/sensitivity_poor05/ holds a full P1 re-run with Poor 0-5).
 SCHEMES = {
-    "3class": dict(edges=[6, 9], names=["Poor (0-6, QPSK)", "Fair (7-9, 16QAM)", "Good (10-15, 64QAM)"]),
-    "4class": dict(edges=[6, 9, 12], names=["Poor (0-6)", "Fair (7-9)", "Good (10-12)", "Excellent (13-15)"]),
+    "3class": dict(edges=[6, 9], names=["Poor (0-6)", "Medium (7-9)", "Good (10-15)"]),
+    "3class_poor05": dict(edges=[5, 9], names=["Poor (0-5)", "Medium (6-9)", "Good (10-15)"]),
+    "4class": dict(edges=[6, 9, 12], names=["Poor (0-6)", "Medium (7-9)", "Good (10-12)", "Excellent (13-15)"]),
     "binary_good": dict(edges=[9], names=["Below 64QAM (0-9)", "64QAM (10-15)"]),
     "binary_poor": dict(edges=[6], names=["Poor (0-6)", "Not poor (7-15)"]),
+    "binary_poor05": dict(edges=[5], names=["Poor (0-5)", "Not poor (6-15)"]),
 }
 
 

@@ -1,5 +1,5 @@
 c2f3715f22cc19bc4d1971d63a8b586811ca2286b2ba352f98ca5cb610569736  ./ceiling/cross_floor.csv
-3ce1069d4949d1399d5b9397a60a042fc16536166b1e52ee0343f33a1d689999  ./ceiling/pair_reliability.csv
+291f977b869dbb58a3cb70d826ba7d0086c53f402619f4590c1165e95c57f167  ./ceiling/pair_reliability.csv
 7a56c415487550b3e4747a263e7581f26e9619ed0aaaa629e287f6908c176a2d  ./ceiling/semivariogram.csv
 e6397a3825555f39bcdc231229425e35637e879e1062cf8a5adada36d60d91e6  ./ceiling/stdout.txt
 64a4f161bb4e2e1eaf83ac3a059b0ac02969b64d172b22b8cfbe9b7c7e53bc99  ./ceiling/variogram_fit.csv
@@ -38,3 +38,6 @@ f97b648745bdd6847fa675eae111058f4f93ce9a4d13a97e5331d72d13be5f73  ./region/done.
 302ecc7b252c13be3e4843348c88b6980c2adc719be953c86b7d974385151b31  ./region/pred.csv
 70083e3a2ec91d73cb86aae400ecfa1bd8269965d7d48c716187dd42188a3184  ./region/reg.csv
 45f5409d821b4dd5a1bc37b04f6a7fd5d55c37b335e54b8d4e77eb61ee7cc74e  ./region/riskcov_clf_bal_ens_FL.csv
+383a0e8118c1fca0246adf43465477f3e6fac8fb45d96c7647f4ff77914f8054  ./sensitivity_poor05/conformal.txt
+fe1c01c9162ae051bc068296f08fee56bf00967d3409eda2a5eff2f9d4dc1c75  ./sensitivity_poor05/pred.csv
+d8038c5bd2351b0ce6e484fddaa0223f95d298068ccba0124d8f8b9ba87814a4  ./sensitivity_poor05/tests.csv

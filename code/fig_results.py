@@ -104,7 +104,7 @@ def fig_cqi():
     for arr, lab, k in [(pr, "Precision (Poor)", 0), (rc, "Recall (Poor)", 2)]:
         a = np.array(arr); ax.plot(fr, a.mean(0), color=S[k], marker=MARK[k], ms=2.5, label=lab)
         ax.fill_between(fr, a.mean(0) - a.std(0), a.mean(0) + a.std(0), color=S[k], alpha=0.18, lw=0)
-    base = (g.true_class == 0).mean() if False else 59 / 384
+    base = (g[g.rep == 0].true_class == 0).mean()
     ax.axhline(base, color=TEXT2, ls=":", lw=1); ax.text(0.3, base + 0.015, "Poor base rate", fontsize=6, color=TEXT2)
     ax.set_xlabel("Share of nodes flagged (by P(Poor))"); ax.set_ylim(0, 0.8)
     ax.legend(loc="center right", fontsize=6); panel_label(ax, "(d) Poor ranking")
