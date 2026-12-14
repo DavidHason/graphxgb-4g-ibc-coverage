@@ -53,6 +53,9 @@ def to_class(cqi, scheme="3class"):
 # ----------------------------------------------------------------------------------------------- data
 def load():
     d = torch.load(GRAPH, weights_only=False)
+    if os.environ.get("GXB_MASK_ULDL") == "1":
+        # sensitivity: hide the per-point UL/DL throughput fields (columns 3, 4) of every internal node
+        d.x[d.is_internal.bool(), 3:5] = 0.0
     xg = d.x.numpy().astype(np.float32)
     f7 = d.scaler_x.inverse_transform(xg[:, :7])
     y = d.scaler_y.inverse_transform(d.y_reg.numpy()).astype(np.float32)

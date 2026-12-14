@@ -1,5 +1,5 @@
 """Per-node input of the 3D map (fig3d.py) from the first P1 repeat: predicted CQI class of the proposed head,
-whether its Mondrian conformal set at alpha = 0.2 is a singleton, and the label-lag model's predicted RSRP.
+whether its Mondrian conformal set at alpha = 0.2 is a singleton and whether it contains Poor, and the label-lag model's predicted RSRP.
 Usage: python make_map_input.py > ../figures/node_pred_rep0.csv"""
 import sys
 import numpy as np
@@ -25,6 +25,7 @@ for fold, g in pred.groupby("fold"):
     sc = 1 - Pc[np.arange(len(tc)), tc]
     q = np.array([qhat(sc[tc == k], ALPHA) for k in range(3)])
     Pt = g[["p0", "p1", "p2"]].values; S = (1 - Pt) <= q[None, :]
-    rows.append(pd.DataFrame(dict(node=g.node.values, cls=Pt.argmax(1), single=(S.sum(1) == 1).astype(int))))
+    rows.append(pd.DataFrame(dict(node=g.node.values, cls=Pt.argmax(1), single=(S.sum(1) == 1).astype(int),
+                                  poor_in=S[:, 0].astype(int))))
 out = pd.concat(rows).merge(reg[["node", "pred"]].rename(columns={"pred": "rsrp"}), on="node").sort_values("node")
 out.to_csv(sys.stdout, index=False)

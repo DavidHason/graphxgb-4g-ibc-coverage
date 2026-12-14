@@ -54,9 +54,12 @@ def main():
     sv = pd.read_csv(RES / "ceiling" / "semivariogram.csv")
     sv = sv[(sv.source == "walk-test (real)") & (sv.hi <= 30)]
     names = ["RSSI", "RSRP", "RSRQ", "SNR", "CQI"]
+    vf = pd.read_csv(RES / "ceiling" / "variogram_fit.csv").set_index("indicator")
     for k, nme in enumerate(names):
         g = sv[sv.indicator == nme]
         ax[2].plot(g.h_mean, g.gamma_norm, marker=MARK[k], color=S[k], label=nme, ms=3.5)
+        se = vf.loc[nme, "first_bin_se_floor_jackknife"]
+        ax[2].errorbar(g.h_mean.iloc[0] + 0.25 * (k - 2), g.gamma_norm.iloc[0], yerr=se, color=S[k], lw=0.8, capsize=1.5)
     ax[2].axhline(1.0, color=TEXT2, lw=0.8, ls="--")
     ax[2].text(0.6, 1.02, "variance", fontsize=6.5, color=TEXT2, ha="left", va="bottom")
     ax[2].set_xlabel("Same-floor distance (m)"); ax[2].set_ylabel(r"Semivariance / variance")

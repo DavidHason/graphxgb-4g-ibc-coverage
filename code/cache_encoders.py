@@ -2,6 +2,7 @@
 Usage: python cache_encoders.py PROTOCOL [PROTOCOL ...]"""
 from __future__ import annotations
 
+import os
 import sys
 import time
 from pathlib import Path
@@ -11,7 +12,7 @@ import numpy as np
 import pipeline as P
 from splits import units
 
-CACHE = Path(__file__).resolve().parents[1] / "cache"
+CACHE = Path(os.environ.get("GXB_CACHE", Path(__file__).resolve().parents[1] / "cache"))
 
 
 def path(u):
