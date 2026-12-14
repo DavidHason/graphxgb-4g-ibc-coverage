@@ -1,5 +1,0 @@
-split,external_real,sim_ext,sim_int,unmatched,walktest,walktest+sim_int
-external,27,202,0,0,0,0
-test,0,0,29,1,25,3
-train,0,0,132,3,112,21
-val,0,0,25,5,26,2
