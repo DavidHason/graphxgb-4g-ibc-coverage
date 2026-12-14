@@ -1,0 +1,22 @@
+  indicator  nugget  partial_sill  range_m  first_bin  first_bin_se_floor_jackknife  ceiling_r2_first_bin  ceiling_r2_nugget
+0      RSSI   0.055         0.394   16.390      0.173                         0.116                 0.827              0.945
+1      RSRP   0.068         0.302   12.425      0.186                         0.190                 0.814              0.932
+2      RSRQ   0.000         0.903    6.298      0.501                         0.080                 0.499              1.000
+3       SNR   0.288         0.549    4.572      0.655                         0.077                 0.345              0.712
+4       CQI   0.494         1.500   61.565      0.627                         0.080                 0.373              0.506
+        target  n_pairs  agree  within1  pearson  kappa    qwk  bal_acc_pair
+0    CQI exact      193  0.181    0.399     0.42    NaN    NaN           NaN
+1       3class      193  0.580      NaN      NaN  0.252  0.357         0.479
+2       4class      193  0.404      NaN      NaN  0.174  0.399         0.386
+3  binary_good      193  0.679      NaN      NaN  0.345    NaN         0.672
+4  binary_poor      193  0.839      NaN      NaN  0.189    NaN         0.594
+{'rows': 220, 'date': '2024-09-01', 't_start_h': 18.029722222222222, 't_end_h': 18.555555555555557, 'levels': 11, 'cqi_var': 7.67173100871731}
+indicator   CQI  RSRP  RSRQ  RSSI   SNR
+lo                                     
+0          0.75  0.22  0.80  0.23  0.91
+6          0.76  0.37  1.19  0.36  1.17
+8          0.78  0.39  1.21  0.37  1.15
+11         0.92  0.56  1.03  0.50  0.89
+15         0.92  0.74  1.02  0.71  0.99
+20         0.98  0.98  0.99  0.96  1.06
+30         1.06  1.22  0.93  1.24  0.97
