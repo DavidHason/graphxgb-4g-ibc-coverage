@@ -12,7 +12,7 @@ node was matched to a raw row by its five RF labels plus its UL and DL values (t
 - The walk tests were logged with TEMS Pocket and cross-checked with a second application (G-MoN Pro).
 - The building-core file in the same folder uses the same two 4G channels (Band 28 on levels 6-10, Band 3
   on GF-5); it was not used for the node matching.
-- `UL` and `DL` are per-point fields of the measurement log, recorded at indoor nodes too.
+- `UL` and `DL` are the logger's per-point uplink and downlink throughput fields, recorded at indoor nodes too. They are not radio indicators; `results/sensitivity_uldl/` repeats P1 with them hidden for internal nodes (no change).
 
 ## Node sources
 

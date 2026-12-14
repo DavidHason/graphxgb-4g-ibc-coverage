@@ -39,7 +39,8 @@ def main():
     # (b)
     cqi = ctx["y"][i, 4].astype(int)
     cnt = np.bincount(cqi, minlength=16)
-    bands = [(-0.5, 6.5, "Poor\nQPSK"), (6.5, 9.5, "Medium\n16QAM"), (9.5, 15.5, "Good\n64QAM")]
+    _e = P.SCHEMES["3class"]["edges"]
+    bands = [(-0.5, _e[0] + 0.5, "Poor"), (_e[0] + 0.5, _e[1] + 0.5, "Medium"), (_e[1] + 0.5, 15.5, "Good")]
     for k, (a, b, lab) in enumerate(bands):
         ax[1].axvspan(a, b, color=["#f3f3f3", "#e9e9e9", "#f3f3f3"][k], zorder=0, lw=0)
         n = int(cnt[int(a + 0.5):int(b + 0.5)].sum())
@@ -48,14 +49,17 @@ def main():
     ax[1].set_xlim(-0.6, 15.6); ax[1].set_ylim(0, cnt.max() * 1.5)
     ax[1].set_xticks(range(0, 16, 3)); ax[1].set_xlabel("CQI index"); ax[1].set_ylabel("Internal nodes")
     ax[1].grid(axis="x", visible=False)
-    panel_label(ax[1], "(b) CQI and modulation classes")
+    panel_label(ax[1], "(b) CQI and quality classes")
     # (c)
     sv = pd.read_csv(RES / "ceiling" / "semivariogram.csv")
     sv = sv[(sv.source == "walk-test (real)") & (sv.hi <= 30)]
     names = ["RSSI", "RSRP", "RSRQ", "SNR", "CQI"]
+    vf = pd.read_csv(RES / "ceiling" / "variogram_fit.csv").set_index("indicator")
     for k, nme in enumerate(names):
         g = sv[sv.indicator == nme]
         ax[2].plot(g.h_mean, g.gamma_norm, marker=MARK[k], color=S[k], label=nme, ms=3.5)
+        se = vf.loc[nme, "first_bin_se_floor_jackknife"]
+        ax[2].errorbar(g.h_mean.iloc[0] + 0.25 * (k - 2), g.gamma_norm.iloc[0], yerr=se, color=S[k], lw=0.8, capsize=1.5)
     ax[2].axhline(1.0, color=TEXT2, lw=0.8, ls="--")
     ax[2].text(0.6, 1.02, "variance", fontsize=6.5, color=TEXT2, ha="left", va="bottom")
     ax[2].set_xlabel("Same-floor distance (m)"); ax[2].set_ylabel(r"Semivariance / variance")

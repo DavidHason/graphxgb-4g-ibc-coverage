@@ -46,6 +46,9 @@ Run from `code/`. Times are for 4 CPU threads.
 | 3 | `python cache_encoders.py e1 floor region e6` | `cache/enc_*.npz`: encoder (GATv2) trained per evaluation unit, 10 principal components and multitask outputs (95 units) | ~35 min |
 | 4 | `python exp_v2.py --protocol e1 --out ../results/e1` (then `floor`, `region`, `e6`) | `pred.csv` (CQI class heads), `reg.csv` (five-indicator regression), `conf.csv` (conformal calibration) | ~10 s per unit |
 | 5 | `python exp_dens.py --out ../results/dens` | `results/dens/dens.csv`: simulated densification, five selection rules, 5 rounds | ~10 s per unit |
+| 5b | `python exp_rev.py --protocol e1 --out ../results/e1` (then `floor`, `region`, `e6`) | `reg_rev.csv`, `pred_rev.csv`: encoder-free XGBoost on `[s]` and `[s, label lag]`, ordinary kriging (same floor and 3D) | ~1 s per unit |
+| 5c | `python exp_dens_rev.py --mode controls --out ../results/dens` and `--mode sparse` | `dens_controls.csv` (no-retraining baseline, retrained vs round-0 model on the same nodes), `dens_sparse.csv` (sparse first walk) | ~5 s per unit |
+| 5d | `GXB_MASK_ULDL=1 GXB_CACHE=<dir> python cache_encoders.py e1`, then `GXB_MASK_ULDL=1 GXB_CACHE=<dir> python exp_v2.py --protocol e1 --units 0-14 --out ../results/sensitivity_uldl` and `GXB_MASK_ULDL=1 python exp_rev.py --protocol e1 --out ../results/sensitivity_uldl/e1` | UL/DL hidden for internal nodes (3 repeats) | ~15 min |
 | 6 | `python analyze_conformal.py ../results/e1` (and the other protocols) | conformal coverage, risk-coverage, Poor ranking | < 1 min |
 | 7 | `python stats_v2.py ../results/e1` | `results/e1/tests.csv`: corrected resampled t-tests, Holm adjustment | < 1 min |
 | 8 | `python make_numbers.py OUTDIR` | `numbers.tex` and table bodies used by the manuscript | < 1 min |
@@ -65,9 +68,15 @@ of the released results.
 | SNR | 0.35 | 0.09 | 6.15 dB |
 | CQI (index) | 0.37 | 0.16 | 2.73 |
 
+On the 163 walk-test-only nodes the label-lag RMSE is 1.34, 1.31, 1.27, 1.10 and 1.13 times the short-distance
+error floor of RSSI, RSRP, RSRQ, SNR and CQI. Ordinary kriging and encoder-free XGBoost match Graph-XGB between
+measured points; the encoder helps mainly when a whole floor is unmeasured (P2).
+
 CQI quality classes (Poor 0-6, Medium 7-9, Good 10-15): balanced accuracy 0.53 for the class-balanced head
-against 0.41 for the published regression head; Poor recall 0.43 against 0.02. Re-measuring the least
-confident 37% of the unmeasured points brings the CQI map to a balanced accuracy of 0.75 in simulation.
+against 0.41 for the published regression head (Holm p = 0.002); Poor recall 0.43 against 0.02. In simulation,
+measuring the least confident 37% of the unmeasured points first brings the CQI map (measured plus predicted
+points) to a balanced accuracy of 0.75; with 80% of the building already labelled this gain comes from the
+choice of points, not from retraining (`dens_controls.csv`). Hiding the UL/DL throughput fields changes nothing.
 
 ## Licence and citation
 

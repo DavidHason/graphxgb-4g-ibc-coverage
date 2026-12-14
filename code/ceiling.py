@@ -90,10 +90,11 @@ def pair_reliability(df, maxd=6.0):
     i, j = i[m], j[m]
     rows = []
     c = df.CQI.values.astype(int)
+    a, b = np.r_[c[i], c[j]], np.r_[c[j], c[i]]  # symmetrised
     rows.append(dict(target="CQI exact", n_pairs=len(i), agree=float(np.mean(c[i] == c[j])),
                      within1=float(np.mean(np.abs(c[i] - c[j]) <= 1)), pearson=float(np.corrcoef(c[i], c[j])[0, 1]),
-                     kappa=np.nan, qwk=np.nan))
-    for sc in ["3class", "4class", "binary_good", "binary_poor"]:
+                     kappa=cohen_kappa_score(a, b), qwk=cohen_kappa_score(a, b, weights="quadratic")))
+    for sc in ["3class", "4class", "binary_good", "binary_poor", "3class_poor05", "binary_poor05"]:
         k = P.to_class(c, sc)
         nk = len(P.SCHEMES[sc]["edges"]) + 1
         a, b = np.r_[k[i], k[j]], np.r_[k[j], k[i]]  # symmetrised
@@ -113,6 +114,16 @@ def main():
     ft["first_bin_se_floor_jackknife"] = ft.indicator.map(jk)
     ft["ceiling_r2_first_bin"] = 1 - ft.first_bin
     ft["ceiling_r2_nugget"] = 1 - ft.nugget
+    ft["sd_walk"] = [float(ri[k].std(ddof=1)) for k in ft.indicator]
+    # error floor in native units: RMSE of a predictor that knew the smooth spatial component exactly
+    ft["rmse_floor"] = np.sqrt(ft.first_bin) * ft.sd_walk
+    # sensitivity of the first-bin estimate to its upper edge
+    for e in [4, 5, 8]:
+        i_, j_, d_ = pairs(ri)
+        m_ = d_ <= e
+        ft[f"first_bin_le{e}m"] = [float(0.5 * np.mean((ri[k].values[i_[m_]] - ri[k].values[j_[m_]]) ** 2)
+                                         / ri[k].var(ddof=1)) for k in ft.indicator]
+        ft[f"n_pairs_le{e}m"] = int(m_.sum())
     # second ("simulated") file, internal columns, for contrast (all rows at 1.5 m)
     sim = pd.read_csv(SIM)
     lat0 = sim.LAT.mean()
@@ -130,6 +141,17 @@ def main():
     pd.DataFrame([cross]).to_csv(OUT / "cross_floor.csv", index=False)
     rel = pair_reliability(ri)
     rel.to_csv(OUT / "pair_reliability.csv", index=False)
+    # sensitivity: the same estimates on the rows that pass the graph's consistency rule
+    bad = (((ri.RSRP > -75) & (ri.CQI < 4)) | ((ri.SNR > 18) & (ri.CQI < 6)) | ((ri.RSRP < -115) & (ri.CQI > 10))
+           | ((ri.SNR < -8) & (ri.CQI > 6)) | ((ri.RSRP < -105) & (ri.SNR > 20)))
+    kept = ri[~bad].reset_index(drop=True)
+    svk = semivariogram(kept, cols); svk = svk[svk.lo == 0]
+    relk = pair_reliability(kept).set_index("target")
+    pd.DataFrame([dict(rows=len(kept), dropped=int(bad.sum()), dropped_cqi_min=int(ri.CQI[bad].min()),
+                       dropped_cqi_max=int(ri.CQI[bad].max()), n_pairs=int(svk.n_pairs.iloc[0]),
+                       **{f"ceiling_{k}": float(1 - g) for k, g in zip(svk.indicator, svk.gamma_norm)},
+                       agree3=relk.loc["3class", "agree"], kappa3=relk.loc["3class", "kappa"])]
+                 ).to_csv(OUT / "ceiling_consistent_rows.csv", index=False)
     ri_stats = dict(rows=len(ri), date=str(pd.to_datetime(ri.DATE.iloc[0], unit="D", origin="1899-12-30").date()),
                     t_start_h=float(ri.TIME.min() * 24), t_end_h=float(ri.TIME.max() * 24),
                     levels=int(ri.level.nunique()), cqi_var=float(ri.CQI.var()))
