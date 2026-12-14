@@ -93,7 +93,7 @@ def pair_reliability(df, maxd=6.0):
     rows.append(dict(target="CQI exact", n_pairs=len(i), agree=float(np.mean(c[i] == c[j])),
                      within1=float(np.mean(np.abs(c[i] - c[j]) <= 1)), pearson=float(np.corrcoef(c[i], c[j])[0, 1]),
                      kappa=np.nan, qwk=np.nan))
-    for sc in ["3class", "4class", "binary_good", "binary_poor"]:
+    for sc in ["3class", "4class", "binary_good", "binary_poor", "3class_poor05", "binary_poor05"]:
         k = P.to_class(c, sc)
         nk = len(P.SCHEMES[sc]["edges"]) + 1
         a, b = np.r_[k[i], k[j]], np.r_[k[j], k[i]]  # symmetrised

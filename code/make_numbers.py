@@ -212,3 +212,17 @@ if dp.exists():
         for k, v_ in sorted(M2.items()):
             fh.write(f"\\newcommand{{\\{k}}}{{{v_}}}\n")
     print(M2)
+
+# sensitivity: CQI classes with Poor 0-5 (full P1 re-run in results/sensitivity_poor05)
+sp = R / "sensitivity_poor05"
+if sp.exists():
+    d5 = pd.read_csv(sp / "pred.csv"); s5, _ = summary(d5)
+    g5 = d5[(d5.model == "clf_bal_ens") & (d5.rep == 0)]
+    t5 = pd.read_csv(sp / "tests.csv"); r5 = t5[(t5.b == "reg_map/F0") & (t5.metric == "ba")].iloc[0]
+    M3 = {"sensNPoor": str(int((g5.true_class == 0).sum())), "sensBaProp": f2(s5.loc[("clf_bal_ens", "FL")].bal_acc),
+          "sensBaPub": f2(s5.loc[("reg_map", "F0")].bal_acc), "sensPoorProp": f2(s5.loc[("clf_bal_ens", "FL")].rec_poor),
+          "sensPHolm": f2(r5.p_holm), "sensRelPoorKappa": f2(_rel.loc["binary_poor05", "kappa"])}
+    with open(OUT / "numbers.tex", "a") as fh:
+        for k, v_ in sorted(M3.items()):
+            fh.write(f"\\newcommand{{\\{k}}}{{{v_}}}\n")
+    print(M3)

@@ -49,7 +49,7 @@ def main():
     ax[1].set_xlim(-0.6, 15.6); ax[1].set_ylim(0, cnt.max() * 1.5)
     ax[1].set_xticks(range(0, 16, 3)); ax[1].set_xlabel("CQI index"); ax[1].set_ylabel("Internal nodes")
     ax[1].grid(axis="x", visible=False)
-    panel_label(ax[1], "(b) CQI and modulation classes")
+    panel_label(ax[1], "(b) CQI and quality classes")
     # (c)
     sv = pd.read_csv(RES / "ceiling" / "semivariogram.csv")
     sv = sv[(sv.source == "walk-test (real)") & (sv.hi <= 30)]

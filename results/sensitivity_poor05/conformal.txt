@@ -1,0 +1,33 @@
+Mondrian conformal (mean over repeats)
+alpha               0.1    0.2     0.3
+cov_all           0.891  0.790   0.708
+cov_poor          1.000  0.883   0.792
+cov_med           0.901  0.786   0.696
+cov_good          0.878  0.788   0.711
+mean_size         2.579  2.074   1.718
+singleton         0.002  0.176   0.356
+empty             0.000  0.000   0.000
+single_acc        0.100  0.665   0.638
+single_ba         0.100  0.525   0.488
+poor_single_prec  0.050  0.141   0.053
+poor_single_n     0.800  4.500  12.600
+poor_flag_rec     1.000  0.883   0.792
+poor_flag_share   1.000  0.768   0.601
+risk-coverage
+             ba           acc        severe       
+           mean    std   mean    std   mean    std
+coverage                                          
+0.2       0.501  0.096  0.738  0.047  0.004  0.009
+0.3       0.486  0.039  0.725  0.033  0.006  0.008
+0.5       0.459  0.024  0.684  0.019  0.009  0.009
+0.7       0.456  0.018  0.668  0.014  0.010  0.006
+1.0       0.440  0.017  0.630  0.014  0.012  0.005
+Poor ranking (top=-1 row: AUC)
+        prec    rec   lift
+top                       
+-1.00  0.652    NaN    NaN
+ 0.05  0.105  0.167  3.368
+ 0.10  0.095  0.300  3.032
+ 0.15  0.071  0.342  2.262
+ 0.20  0.061  0.392  1.953
+ 0.30  0.050  0.483  1.614
